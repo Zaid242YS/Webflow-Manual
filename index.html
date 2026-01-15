@@ -1,0 +1,617 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProFlow User Manual | Complete Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #e94560;
+            --accent-light: #ff6b6b;
+            --teal: #4ecdc4;
+            --gold: #f4d160;
+            --text: #eaeaea;
+            --text-muted: #8892a0;
+            --card-bg: #1f2941;
+            --border: rgba(255,255,255,0.08);
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Source Sans 3', sans-serif;
+            --font-mono: 'Fira Code', monospace;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-body); background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color: var(--text); min-height: 100vh; line-height: 1.7; }
+        
+        .manual { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
+        
+        /* Sidebar Navigation */
+        .sidebar { background: rgba(31,41,65,0.7); border-right: 1px solid var(--border); padding: 24px 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+        .sidebar-header { padding: 0 24px 24px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+        .logo { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+        .logo-mark { width: 40px; height: 40px; background: linear-gradient(135deg, var(--accent), var(--accent-light)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; }
+        .logo-text { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; }
+        .manual-badge { font-size: 0.75rem; color: var(--text-muted); }
+        
+        .nav-section { margin-bottom: 24px; }
+        .nav-title { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; padding: 0 24px; margin-bottom: 8px; }
+        .nav-link { display: block; padding: 10px 24px; color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: all 0.2s; border-left: 3px solid transparent; }
+        .nav-link:hover { background: rgba(233,69,96,0.1); color: var(--text); border-left-color: var(--accent); }
+        .nav-link.active { background: rgba(233,69,96,0.15); color: var(--accent-light); border-left-color: var(--accent); }
+        .nav-link.sub { padding-left: 40px; font-size: 0.85rem; }
+        
+        /* Main Content */
+        .content { padding: 48px 64px; max-width: 900px; }
+        
+        .page-header { margin-bottom: 48px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+        .page-title { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; margin-bottom: 12px; background: linear-gradient(135deg, var(--text), var(--accent-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .page-subtitle { font-size: 1.1rem; color: var(--text-muted); }
+        .version { display: inline-block; padding: 4px 12px; background: var(--card-bg); border-radius: 20px; font-size: 0.8rem; color: var(--teal); margin-top: 12px; }
+        
+        .section { margin-bottom: 48px; }
+        .section-title { font-family: var(--font-display); font-size: 1.8rem; font-weight: 600; margin-bottom: 20px; color: var(--accent-light); }
+        .subsection-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; margin: 32px 0 16px; color: var(--text); }
+        
+        p { margin-bottom: 16px; color: var(--text); }
+        
+        /* Feature Cards */
+        .feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin: 24px 0; }
+        .feature-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 24px; transition: all 0.3s; }
+        .feature-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .feature-icon { width: 48px; height: 48px; background: rgba(233,69,96,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; font-size: 1.5rem; }
+        .feature-card h4 { font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; }
+        .feature-card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0; }
+        
+        /* Steps */
+        .steps { margin: 24px 0; }
+        .step { display: flex; gap: 20px; margin-bottom: 24px; padding: 20px; background: var(--card-bg); border-radius: 12px; border: 1px solid var(--border); }
+        .step-number { width: 36px; height: 36px; background: linear-gradient(135deg, var(--accent), var(--accent-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+        .step-content h4 { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+        .step-content p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0; }
+        
+        /* Keyboard Shortcuts */
+        .shortcuts-table { width: 100%; border-collapse: collapse; margin: 24px 0; }
+        .shortcuts-table th, .shortcuts-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+        .shortcuts-table th { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+        .shortcuts-table td { font-size: 0.9rem; }
+        .kbd { display: inline-block; padding: 4px 10px; background: var(--primary); border: 1px solid var(--border); border-radius: 6px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--teal); }
+        
+        /* Tips & Notes */
+        .tip { display: flex; gap: 16px; padding: 20px; background: rgba(78,205,196,0.1); border: 1px solid rgba(78,205,196,0.3); border-radius: 12px; margin: 24px 0; }
+        .tip-icon { width: 32px; height: 32px; background: var(--teal); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .tip-icon svg { width: 18px; height: 18px; stroke: var(--primary); }
+        .tip-content h4 { font-size: 0.95rem; font-weight: 600; color: var(--teal); margin-bottom: 4px; }
+        .tip-content p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0; }
+        
+        .warning { display: flex; gap: 16px; padding: 20px; background: rgba(244,209,96,0.1); border: 1px solid rgba(244,209,96,0.3); border-radius: 12px; margin: 24px 0; }
+        .warning-icon { width: 32px; height: 32px; background: var(--gold); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .warning-icon svg { width: 18px; height: 18px; stroke: var(--primary); }
+        .warning-content h4 { font-size: 0.95rem; font-weight: 600; color: var(--gold); margin-bottom: 4px; }
+        .warning-content p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0; }
+        
+        /* Lists */
+        ul, ol { margin: 16px 0 16px 24px; }
+        li { margin-bottom: 8px; color: var(--text); }
+        li::marker { color: var(--accent); }
+        
+        /* Code */
+        code { font-family: var(--font-mono); font-size: 0.85rem; background: var(--card-bg); padding: 2px 8px; border-radius: 4px; color: var(--teal); }
+        
+        /* Images/Screenshots placeholder */
+        .screenshot { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 40px; text-align: center; margin: 24px 0; }
+        .screenshot-label { font-size: 0.85rem; color: var(--text-muted); }
+        
+        /* FAQ */
+        .faq-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 16px; overflow: hidden; }
+        .faq-question { padding: 20px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .faq-question:hover { background: rgba(233,69,96,0.05); }
+        .faq-question svg { width: 20px; height: 20px; stroke: var(--text-muted); transition: transform 0.3s; }
+        .faq-item.open .faq-question svg { transform: rotate(180deg); }
+        .faq-answer { padding: 0 20px 20px; color: var(--text-muted); display: none; }
+        .faq-item.open .faq-answer { display: block; }
+        
+        /* Footer */
+        .manual-footer { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--border); text-align: center; }
+        .manual-footer p { color: var(--text-muted); font-size: 0.9rem; }
+        
+        /* Responsive */
+        @media (max-width: 900px) {
+            .manual { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+            .content { padding: 32px 24px; }
+            .feature-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="manual">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-mark">P</div>
+                    <span class="logo-text">ProFlow</span>
+                </div>
+                <div class="manual-badge">User Manual v1.0</div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">Getting Started</div>
+                <a href="#introduction" class="nav-link active">Introduction</a>
+                <a href="#quick-start" class="nav-link">Quick Start Guide</a>
+                <a href="#interface" class="nav-link">Interface Overview</a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">Core Features</div>
+                <a href="#dashboard" class="nav-link">Dashboard</a>
+                <a href="#tasks" class="nav-link">Task Management</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#calendar" class="nav-link">Calendar & Schedule</a>
+                <a href="#team" class="nav-link">Team Collaboration</a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">Productivity Tools</div>
+                <a href="#ai-assistant" class="nav-link">AI Assistant</a>
+                <a href="#focus-timer" class="nav-link">Focus Timer</a>
+                <a href="#notes" class="nav-link">Quick Notes</a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">Reference</div>
+                <a href="#shortcuts" class="nav-link">Keyboard Shortcuts</a>
+                <a href="#tips" class="nav-link">Tips & Best Practices</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <header class="page-header">
+                <h1 class="page-title">ProFlow User Manual</h1>
+                <p class="page-subtitle">Complete guide to mastering your productivity workflow</p>
+                <span class="version">Version 1.0 • January 2026</span>
+            </header>
+            
+            <!-- Introduction -->
+            <section id="introduction" class="section">
+                <h2 class="section-title">Introduction</h2>
+                <p>Welcome to ProFlow, a comprehensive web-based productivity application designed specifically for business leaders and academic professionals. ProFlow combines powerful task management, project tracking, team collaboration, and intelligent productivity tools in one elegant interface.</p>
+                
+                <p>This manual will guide you through all features and help you maximize your productivity using ProFlow's full capabilities.</p>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h4>Dashboard Analytics</h4>
+                        <p>Real-time KPIs and metrics to track your productivity at a glance.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">✅</div>
+                        <h4>Task Management</h4>
+                        <p>Kanban-style board with priorities, tags, and team assignments.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📁</div>
+                        <h4>Project Tracking</h4>
+                        <p>Monitor project progress with visual indicators and team stats.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🤖</div>
+                        <h4>AI Assistant</h4>
+                        <p>Intelligent suggestions to optimize your workflow and schedule.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Quick Start -->
+            <section id="quick-start" class="section">
+                <h2 class="section-title">Quick Start Guide</h2>
+                <p>Get up and running with ProFlow in just a few minutes by following these steps:</p>
+                
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Open the Application</h4>
+                            <p>Open the <code>productivity-app.html</code> file in any modern web browser (Chrome, Firefox, Safari, or Edge recommended).</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Explore the Dashboard</h4>
+                            <p>The main dashboard displays your key metrics, active tasks, and upcoming events. Take a moment to familiarize yourself with the layout.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Create Your First Task</h4>
+                            <p>Click the "New Task" button in the sidebar or press <span class="kbd">⌘</span> + <span class="kbd">N</span> (Mac) or <span class="kbd">Ctrl</span> + <span class="kbd">N</span> (Windows) to create your first task.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Start a Focus Session</h4>
+                            <p>Use the Focus Timer in the right panel to begin a 25-minute productivity session using the Pomodoro technique.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip">
+                    <div class="tip-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg></div>
+                    <div class="tip-content">
+                        <h4>Pro Tip</h4>
+                        <p>Your Quick Notes are automatically saved to your browser's local storage, so they persist even after closing the application.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Interface Overview -->
+            <section id="interface" class="section">
+                <h2 class="section-title">Interface Overview</h2>
+                <p>ProFlow's interface is organized into four main areas designed to maximize efficiency and minimize distractions:</p>
+                
+                <h3 class="subsection-title">Header Bar</h3>
+                <p>The top header contains the ProFlow logo, global search functionality, notification icons, and your user profile. Use the search bar to quickly find tasks, projects, or documents across your workspace.</p>
+                
+                <h3 class="subsection-title">Left Sidebar</h3>
+                <p>The navigation sidebar provides quick access to all main sections:</p>
+                <ul>
+                    <li><strong>Dashboard</strong> – Your productivity command center</li>
+                    <li><strong>Projects</strong> – View and manage all active projects</li>
+                    <li><strong>Tasks</strong> – Complete task list with filters</li>
+                    <li><strong>Calendar</strong> – Full calendar view with events</li>
+                    <li><strong>Documents</strong> – File and document management</li>
+                    <li><strong>Team</strong> – Team member directory and collaboration</li>
+                    <li><strong>Analytics</strong> – Detailed productivity reports</li>
+                    <li><strong>Goals & OKRs</strong> – Objective tracking</li>
+                    <li><strong>Notes</strong> – Personal note management</li>
+                </ul>
+                
+                <h3 class="subsection-title">Main Content Area</h3>
+                <p>The central area displays your current view, whether it's the dashboard with metrics and task board, project details, or calendar events. This area adapts based on your navigation selection.</p>
+                
+                <h3 class="subsection-title">Right Panel</h3>
+                <p>The right panel contains productivity widgets:</p>
+                <ul>
+                    <li><strong>Mini Calendar</strong> – Quick date reference with event indicators</li>
+                    <li><strong>Today's Schedule</strong> – Upcoming meetings and deadlines</li>
+                    <li><strong>Team Online</strong> – See which team members are available</li>
+                    <li><strong>AI Assistant</strong> – Smart productivity suggestions</li>
+                    <li><strong>Focus Timer</strong> – Pomodoro-style work sessions</li>
+                    <li><strong>Quick Notes</strong> – Capture thoughts instantly</li>
+                </ul>
+            </section>
+            
+            <!-- Dashboard -->
+            <section id="dashboard" class="section">
+                <h2 class="section-title">Dashboard</h2>
+                <p>The Dashboard is your productivity command center, providing an at-a-glance view of your work status and key metrics.</p>
+                
+                <h3 class="subsection-title">KPI Statistics Cards</h3>
+                <p>Four key performance indicators are displayed at the top of the dashboard:</p>
+                <ul>
+                    <li><strong>Active Projects</strong> – Number of projects currently in progress</li>
+                    <li><strong>Tasks Completed</strong> – Total tasks finished (with weekly trend)</li>
+                    <li><strong>Hours Tracked</strong> – Time logged on tasks and projects</li>
+                    <li><strong>Team Members</strong> – Size of your active team</li>
+                </ul>
+                <p>Each card shows a trend indicator comparing to the previous period, helping you identify patterns in your productivity.</p>
+                
+                <h3 class="subsection-title">Task Board</h3>
+                <p>The Kanban-style task board displays tasks organized in three columns:</p>
+                <ul>
+                    <li><strong>To Do</strong> – Tasks waiting to be started</li>
+                    <li><strong>In Progress</strong> – Tasks currently being worked on</li>
+                    <li><strong>Completed</strong> – Finished tasks</li>
+                </ul>
+                
+                <h3 class="subsection-title">Active Projects</h3>
+                <p>Below the task board, view your active projects with progress bars, task counts, and team member assignments. Click any project card to view details.</p>
+            </section>
+            
+            <!-- Task Management -->
+            <section id="tasks" class="section">
+                <h2 class="section-title">Task Management</h2>
+                <p>Effective task management is at the core of ProFlow. Here's how to make the most of the task system.</p>
+                
+                <h3 class="subsection-title">Creating a New Task</h3>
+                <p>There are two ways to create a new task:</p>
+                <ol>
+                    <li>Click the <strong>"New Task"</strong> button in the sidebar</li>
+                    <li>Use the keyboard shortcut <span class="kbd">⌘</span> + <span class="kbd">N</span> (Mac) or <span class="kbd">Ctrl</span> + <span class="kbd">N</span> (Windows)</li>
+                </ol>
+                
+                <p>When creating a task, you can specify:</p>
+                <ul>
+                    <li><strong>Task Title</strong> – A clear, descriptive name</li>
+                    <li><strong>Description</strong> – Detailed information about the task</li>
+                    <li><strong>Priority</strong> – High, Medium, or Low</li>
+                    <li><strong>Due Date</strong> – When the task should be completed</li>
+                    <li><strong>Project</strong> – Which project this task belongs to</li>
+                    <li><strong>Assignee</strong> – Team member responsible for the task</li>
+                </ul>
+                
+                <h3 class="subsection-title">Task Cards</h3>
+                <p>Each task card displays:</p>
+                <ul>
+                    <li><strong>Priority Badge</strong> – Color-coded (Red=High, Yellow=Medium, Teal=Low)</li>
+                    <li><strong>Title & Description</strong> – Task summary</li>
+                    <li><strong>Tags</strong> – Category labels for organization</li>
+                    <li><strong>Assignees</strong> – Team member avatars</li>
+                    <li><strong>Due Date</strong> – Shown in red if overdue</li>
+                </ul>
+                
+                <div class="warning">
+                    <div class="warning-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+                    <div class="warning-content">
+                        <h4>Overdue Tasks</h4>
+                        <p>Tasks past their due date are highlighted with a red date indicator. Review these regularly to stay on track.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Projects -->
+            <section id="projects" class="section">
+                <h2 class="section-title">Projects</h2>
+                <p>Projects help you organize related tasks and track progress toward larger goals.</p>
+                
+                <h3 class="subsection-title">Project Cards</h3>
+                <p>Each project card displays:</p>
+                <ul>
+                    <li><strong>Project Icon</strong> – Visual identifier</li>
+                    <li><strong>Project Name & Description</strong> – What the project is about</li>
+                    <li><strong>Progress Bar</strong> – Visual completion percentage</li>
+                    <li><strong>Task Count</strong> – Completed vs. total tasks</li>
+                    <li><strong>Team Size</strong> – Number of assigned members</li>
+                </ul>
+                
+                <h3 class="subsection-title">Sample Projects</h3>
+                <p>ProFlow comes with four sample projects to demonstrate functionality:</p>
+                <ul>
+                    <li><strong>BMPS Analytics Platform</strong> – Business intelligence development</li>
+                    <li><strong>Academy Course Development</strong> – Educational content creation</li>
+                    <li><strong>AI Tools Integration</strong> – EdTech automation project</li>
+                    <li><strong>Grant Writing Initiative</strong> – Funding and research applications</li>
+                </ul>
+            </section>
+            
+            <!-- Calendar -->
+            <section id="calendar" class="section">
+                <h2 class="section-title">Calendar & Schedule</h2>
+                <p>Stay on top of your commitments with the integrated calendar and schedule view.</p>
+                
+                <h3 class="subsection-title">Mini Calendar</h3>
+                <p>The mini calendar in the right panel shows the current month with:</p>
+                <ul>
+                    <li><strong>Today's Date</strong> – Highlighted with accent color</li>
+                    <li><strong>Event Indicators</strong> – Small dots showing dates with scheduled events</li>
+                    <li><strong>Navigation Arrows</strong> – Move between months</li>
+                </ul>
+                
+                <h3 class="subsection-title">Today's Schedule</h3>
+                <p>The schedule widget displays your events for the current day, color-coded by type:</p>
+                <ul>
+                    <li><strong>Red Bar</strong> – Meetings</li>
+                    <li><strong>Yellow Bar</strong> – Deadlines</li>
+                    <li><strong>Teal Bar</strong> – Reviews and other events</li>
+                </ul>
+                <p>Each event shows the time, title, and additional context (location, participants, etc.).</p>
+            </section>
+            
+            <!-- Team Collaboration -->
+            <section id="team" class="section">
+                <h2 class="section-title">Team Collaboration</h2>
+                <p>ProFlow makes it easy to coordinate with your team members.</p>
+                
+                <h3 class="subsection-title">Team Online Widget</h3>
+                <p>The Team Online section shows your team members with their current availability status:</p>
+                <ul>
+                    <li><strong>Green Dot</strong> – Online and available</li>
+                    <li><strong>Yellow Dot</strong> – Away or busy</li>
+                    <li><strong>Gray Dot</strong> – Offline</li>
+                </ul>
+                
+                <h3 class="subsection-title">Task Assignments</h3>
+                <p>When creating or editing tasks, you can assign them to specific team members. Assignees appear as avatar icons on task cards, making it easy to see who's responsible for what.</p>
+            </section>
+            
+            <!-- AI Assistant -->
+            <section id="ai-assistant" class="section">
+                <h2 class="section-title">AI Assistant</h2>
+                <p>The AI Assistant provides intelligent suggestions to help optimize your workflow.</p>
+                
+                <h3 class="subsection-title">Quick Suggestions</h3>
+                <p>Click any suggestion to trigger the AI action:</p>
+                <ul>
+                    <li><strong>"Summarize my overdue tasks"</strong> – Get a quick overview of what needs attention</li>
+                    <li><strong>"Generate weekly progress report"</strong> – Create a summary of your accomplishments</li>
+                    <li><strong>"Optimize my schedule"</strong> – Receive suggestions for better time management</li>
+                </ul>
+                
+                <div class="tip">
+                    <div class="tip-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg></div>
+                    <div class="tip-content">
+                        <h4>Future Enhancement</h4>
+                        <p>The AI Assistant is designed to integrate with advanced AI services for more powerful productivity insights.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Focus Timer -->
+            <section id="focus-timer" class="section">
+                <h2 class="section-title">Focus Timer</h2>
+                <p>The Focus Timer uses the Pomodoro Technique to help you maintain concentrated work sessions.</p>
+                
+                <h3 class="subsection-title">How It Works</h3>
+                <ol>
+                    <li>Click <strong>"Start"</strong> to begin a 25-minute focus session</li>
+                    <li>Work without interruption until the timer completes</li>
+                    <li>Take a short 5-minute break when notified</li>
+                    <li>Repeat for sustained productivity</li>
+                </ol>
+                
+                <h3 class="subsection-title">Timer Controls</h3>
+                <ul>
+                    <li><strong>Start/Pause</strong> – Begin or pause the timer</li>
+                    <li><strong>Reset</strong> – Return to 25:00 and stop the timer</li>
+                </ul>
+                
+                <p>When a session completes, you'll receive a success notification encouraging you to take a break.</p>
+            </section>
+            
+            <!-- Quick Notes -->
+            <section id="notes" class="section">
+                <h2 class="section-title">Quick Notes</h2>
+                <p>Capture thoughts, ideas, and reminders instantly with Quick Notes.</p>
+                
+                <h3 class="subsection-title">Features</h3>
+                <ul>
+                    <li><strong>Auto-Save</strong> – Notes are automatically saved to your browser's local storage</li>
+                    <li><strong>Persistent</strong> – Your notes remain even after closing the browser</li>
+                    <li><strong>Always Accessible</strong> – Available in the right panel at all times</li>
+                </ul>
+                
+                <p>Simply click in the notes area and start typing. Your content is saved automatically as you type.</p>
+            </section>
+            
+            <!-- Keyboard Shortcuts -->
+            <section id="shortcuts" class="section">
+                <h2 class="section-title">Keyboard Shortcuts</h2>
+                <p>Speed up your workflow with these keyboard shortcuts:</p>
+                
+                <table class="shortcuts-table">
+                    <thead>
+                        <tr>
+                            <th>Action</th>
+                            <th>Mac</th>
+                            <th>Windows/Linux</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Create New Task</td>
+                            <td><span class="kbd">⌘</span> + <span class="kbd">N</span></td>
+                            <td><span class="kbd">Ctrl</span> + <span class="kbd">N</span></td>
+                        </tr>
+                        <tr>
+                            <td>Close Modal/Dialog</td>
+                            <td><span class="kbd">Esc</span></td>
+                            <td><span class="kbd">Esc</span></td>
+                        </tr>
+                        <tr>
+                            <td>Global Search</td>
+                            <td>Click search bar</td>
+                            <td>Click search bar</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            
+            <!-- Tips & Best Practices -->
+            <section id="tips" class="section">
+                <h2 class="section-title">Tips & Best Practices</h2>
+                
+                <h3 class="subsection-title">For Business Leaders</h3>
+                <ul>
+                    <li>Start each day by reviewing the Dashboard for a quick status overview</li>
+                    <li>Use High priority for strategic initiatives that drive business value</li>
+                    <li>Check team availability before scheduling important meetings</li>
+                    <li>Review project progress weekly to identify bottlenecks early</li>
+                </ul>
+                
+                <h3 class="subsection-title">For Academic Professionals</h3>
+                <ul>
+                    <li>Create separate projects for each research initiative or course</li>
+                    <li>Use the Focus Timer for deep work sessions like writing or analysis</li>
+                    <li>Tag tasks by category (Research, Teaching, Admin, Grants)</li>
+                    <li>Set realistic due dates aligned with academic calendars</li>
+                </ul>
+                
+                <h3 class="subsection-title">General Productivity Tips</h3>
+                <ul>
+                    <li>Process your task board daily – move completed items and update statuses</li>
+                    <li>Limit "In Progress" tasks to maintain focus (3-5 recommended)</li>
+                    <li>Use Quick Notes to capture ideas, then convert important ones to tasks</li>
+                    <li>Take breaks between Focus Timer sessions to maintain energy</li>
+                    <li>Review overdue tasks first thing each morning</li>
+                </ul>
+            </section>
+            
+            <!-- FAQ -->
+            <section id="faq" class="section">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                
+                <div class="faq-item open">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        How do I save my data?
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        Quick Notes are automatically saved to your browser's local storage. For the current version, task and project data is displayed as samples. Future versions will include full data persistence.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        Can I use ProFlow offline?
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! ProFlow is a self-contained HTML file that works entirely in your browser. No internet connection is required after the initial load (fonts may require internet for first load).
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        Which browsers are supported?
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        ProFlow works best in modern browsers including Google Chrome, Mozilla Firefox, Safari, and Microsoft Edge. We recommend using the latest version of your preferred browser.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        How do I customize the interface?
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        The current version uses a fixed dark theme optimized for focus and reduced eye strain. Future updates may include theme customization options.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        Is my data secure?
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        All data stays on your local device. ProFlow doesn't send any information to external servers. Your Quick Notes are stored in your browser's local storage, which is private to your device.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        Can I share ProFlow with my team?
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! Simply share the HTML file with team members. Each person will have their own local instance. For collaborative features with shared data, consider hosting the application on a web server with backend integration.
+                    </div>
+                </div>
+            </section>
+            
+            <footer class="manual-footer">
+                <p>ProFlow User Manual • Version 1.0 • January 2026</p>
+                <p>Designed for Business Leaders and Academic Professionals</p>
+            </footer>
+        </main>
+    </div>
+</body>
+</html>
